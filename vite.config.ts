@@ -3,7 +3,7 @@ import catalogue from './src/games.json' with { type: 'json' };
 import { renderGames } from './src/games.ts';
 
 // `vite build --mode offline` builds the landing page of the offline download
-// (finished by tools/offline.mjs). It has to work from file://, so: only the games in
+// (finished by tools/offline.mjs). It has to work from file://, so: only the items in
 // public/, linked to their index.html (file:// has no folder index), and a classic
 // script, because browsers won't load module scripts from disk.
 export default defineConfig(({ mode }) => {
@@ -11,10 +11,10 @@ export default defineConfig(({ mode }) => {
   const games = offline
     ? catalogue.filter((g) => !/^https?:/i.test(g.path)).map((g) => ({ ...g, path: `${g.path}index.html` }))
     : catalogue;
-  const count = `${games.length} game${games.length === 1 ? '' : 's'}`;
+  const count = `${games.length} item${games.length === 1 ? '' : 's'}`;
   const download = offline
     ? ''
-    : ' <a href="games-offline.zip" download>Download them all</a> to play offline: unzip, then open index.html.';
+    : ' <a href="resources-offline.zip" download>Download them all</a> to use offline: unzip, then open index.html.';
 
   return {
     base: './',
@@ -22,10 +22,10 @@ export default defineConfig(({ mode }) => {
     plugins: [
       {
         name: 'games-html',
-        // Fills the <!--games-->, <!--count--> and <!--download--> placeholders in index.html.
+        // Fills the <!--items-->, <!--count--> and <!--download--> placeholders in index.html.
         transformIndexHtml: (html) =>
           html
-            .replace('<!--games-->', renderGames(games))
+            .replace('<!--items-->', renderGames(games))
             .replaceAll('<!--count-->', count)
             .replace('<!--download-->', download),
       },

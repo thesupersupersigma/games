@@ -91,7 +91,7 @@ body {
 .hero-title { font-size: calc(100cqw / 8.65); }
 .hero-line { display: block; white-space: nowrap; }
 /* The long word is squeezed, the short one is stretched. */
-.hero-games { font-stretch: 125%; color: var(--spot); }
+.hero-accent { font-stretch: 125%; color: var(--spot); }
 .hero-lede {
   max-width: 22rem;
   margin: 1.5rem 0 0;
@@ -203,7 +203,7 @@ body {
 @media (max-width: 43.99rem) {
   .bar-note { display: none; }
   /* 1.78 = the size at which "GAMES" is as wide as the line above it. */
-  .hero-games { font-size: 1.78em; }
+  .hero-accent { font-size: 1.78em; }
 }
 
 @media (min-width: 44rem) {

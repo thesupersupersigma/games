@@ -1,4 +1,4 @@
-# Builds the offline download (every game, opens by double-clicking index.html) and
+# Builds the offline download (every item, opens by double-clicking index.html) and
 # publishes it as the "offline" release, replacing the previous one, on every push to master.
 name: offline release
 
@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete offline --yes --cleanup-tag || true
-          gh release create offline dist/games-offline.zip \
+          gh release create offline dist/resources-offline.zip \
             --target "$GITHUB_SHA" \
-            --title "Offline games" \
-            --notes "Every game in one zip, playable without internet. Unzip it, then double-click index.html. No server needed. Built from $GITHUB_SHA."
+            --title "Offline resources" \
+            --notes "Every item in one zip, usable without internet. Unzip it, then double-click index.html. No server needed. Built from $GITHUB_SHA."

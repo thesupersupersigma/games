@@ -1,7 +1,7 @@
 // Turns dist-offline/games (the offline build of the site, see vite.config.ts) into a
-// download that runs by double-clicking index.html, then zips it to dist/games-offline.zip.
+// download that runs by double-clicking index.html, then zips it to dist/resources-offline.zip.
 //
-// Each game gets an offline.js holding its files as base64 plus tools/offline-shim.js,
+// Each item gets an offline.js holding its files as base64 plus tools/offline-shim.js,
 // loaded before anything else in its index.html. Run by `npm run build`.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import games from '../src/games.json' with { type: 'json' };
 
 const out = 'dist-offline';
 const site = join(out, 'games');
-const zip = join('dist', 'games-offline.zip');
+const zip = join('dist', 'resources-offline.zip');
 
 // Loaded by markup or CSS, which works from disk, so they don't need embedding.
 const NOT_EMBEDDED = /\.(html|css|md)$/i;

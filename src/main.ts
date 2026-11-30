@@ -1,4 +1,4 @@
-/* Everything that moves. The page itself is plain HTML (index.html plus the game rows
+/* Everything that moves. The page itself is plain HTML (index.html plus the item rows
  * that vite.config.ts writes in), so if this file never runs you still get a working page. */
 import '@fontsource-variable/archivo/wdth.css';
 import './style.css';
@@ -17,7 +17,7 @@ const curtainTitle = curtain.querySelector<HTMLElement>('.curtain-title span')!;
 const motionOK = matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// ------------------------------------------------------------ launching a game
+// ------------------------------------------------------------ launching an item
 let launching = false;
 
 function launch(link: HTMLAnchorElement) {
@@ -106,7 +106,7 @@ function addHover(link: HTMLAnchorElement) {
     .fromTo(wipe, { scaleY: 0 }, { scaleY: 1 }, 0)
     .to(link.querySelector('.game-title'), { x: 20 }, 0)
     .to(link.querySelector('.game-go svg'), { x: 6 }, 0)
-    .to(link.querySelectorAll('.game-cover'), { rotate: -2, scale: 1.04 }, 0); // All: a game may have no cover
+    .to(link.querySelectorAll('.game-cover'), { rotate: -2, scale: 1.04 }, 0); // All: an item may have no cover
 
   const aimWipe = (e: MouseEvent) => {
     const box = link.getBoundingClientRect();

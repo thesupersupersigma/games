@@ -1,11 +1,11 @@
-/* The game list. `games.json` is turned into HTML at build time (see vite.config.ts),
+/* The resource list. `games.json` is turned into HTML at build time (see vite.config.ts),
  * so the list is real markup: it works with JavaScript off and never pops in late. */
 
 export interface Game {
-  /** Unique name, e.g. "polytrack". */
+  /** Unique id, e.g. "m1". */
   id: string;
   title: string;
-  /** Folder under public/ with a trailing slash, e.g. "polytrack/", or a full https:// URL for a game hosted elsewhere. */
+  /** Folder under public/ with a trailing slash, e.g. "m/m1/", or a full https:// URL for something hosted elsewhere. */
   path: string;
   cover?: string;
   tagline?: string;
@@ -28,7 +28,7 @@ export function renderGames(games: Game[]): string {
       }
       const accent = game.accent && HEX.test(game.accent) ? game.accent : '#ffd84d';
       const tags = (game.tags ?? []).map((tag) => `<li>${esc(tag)}</li>`).join('');
-      // Games on another site say so, so nobody is surprised to leave this one.
+      // Items on another site say so, so nobody is surprised to leave this one.
       const host = /^https?:\/\//i.test(game.path) ? new URL(game.path).host : '';
       return `
         <li class="game" style="--accent:${accent}">
@@ -38,7 +38,7 @@ export function renderGames(games: Game[]): string {
             <h2 class="game-title display">${esc(game.title)}</h2>
             ${game.tagline ? `<p class="game-tagline">${esc(game.tagline)}</p>` : ''}
             <div class="game-foot">
-              <span class="game-go">Play ${ARROW}</span>
+              <span class="game-go">Open ${ARROW}</span>
               ${host ? `<span class="game-host">on ${esc(host)}</span>` : ''}
               ${tags ? `<ul class="tags">${tags}</ul>` : ''}
             </div>
