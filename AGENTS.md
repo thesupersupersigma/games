@@ -91,11 +91,15 @@ crap. Copy only what the game needs.
 
 ## Gotchas that will bite you
 
-### `npm run dev` does not serve game folders
+### `npm run dev` and game folders
 
-Vite's history fallback answers `/ztype/` with the landing page. In dev, open
-`/ztype/index.html` explicitly, or use `npm run preview` / a plain static
-server, which serve the folder URL correctly. The README documents this too.
+Vite's history fallback answers `/m/m5/` (or any folder URL) with the landing
+page. `vite.config.ts` has a dev-only `folder-index` middleware that rewrites
+folder URLs whose `public/<path>/index.html` exists to `<path>/index.html`,
+so `/m/m5/` serves the game exactly as nginx and `npm run preview` do. Files in
+`public/` are still served verbatim (no Vite transform, no `/@vite/client`).
+If you open a folder URL that has no `index.html`, you'll still get the
+landing page, and its relative links then nest (`/m/m5/m/m5/`).
 
 ### The build copies everything in `public/`
 

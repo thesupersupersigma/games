@@ -93,6 +93,6 @@ npm test           check the code that turns games.json into HTML
 | `src/main.ts`     | everything that moves                                               |
 | `vite.config.ts`  | wires `games.json` into `index.html`                                |
 
-In `npm run dev` the links to the items open the landing page again, because the dev server does not serve `public/<path>/index.html` for a folder URL. `npm run preview` and the real site do.
+Folder links such as `m/m5/` work in `npm run dev` too: a small dev-only plugin in `vite.config.ts` serves the folder's own `index.html`, the same way `npm run preview` and nginx do.
 
 Built files get a new name whenever they change, so there are no `?v=` numbers to bump any more.
