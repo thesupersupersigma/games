@@ -1,6 +1,7 @@
 {
   "name": "resources",
   "private": true,
+  "license": "WTFPL",
   "type": "module",
   "scripts": {
     "dev": "vite",
