@@ -43,5 +43,14 @@
     "tagline": "A classic vector-physics motion exercise",
     "tags": ["vector", "retro"],
     "accent": "#8a9bb0"
+  },
+  {
+    "id": "m5",
+    "title": "Snow Drift",
+    "path": "m/m5/",
+    "cover": "m/m5/card.jpg",
+    "tagline": "A winter night rally and sprint run from the driver's seat",
+    "tags": ["3d", "driving"],
+    "accent": "#ff9d4d"
   }
 ]

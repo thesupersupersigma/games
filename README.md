@@ -11,6 +11,7 @@ Each item lives in its own folder under `public/` and is served at `/<path>/`:
 | Block Stacker | `public/m/m2/`  | `/m/m2/`  | Emscripten wasm build                      |
 | Type Drill    | `public/m/m3/`  | `/m/m3/`  | Impact.js build; regenerated EMP sound and music |
 | Vector Fields | `public/m/m4/`  | `/m/m4/`  | classic vector-physics build               |
+| Snow Drift    | `public/m/m5/`  | `/m/m5/`  | real-time 3D winter drift build; online extras (ranks, phone wheel) need the author's backend |
 
 ## Layout
 

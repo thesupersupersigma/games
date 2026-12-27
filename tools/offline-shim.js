@@ -13,8 +13,9 @@
   var MIME = {
     js: 'text/javascript', wasm: 'application/wasm', json: 'application/json', png: 'image/png',
     jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml',
-    ico: 'image/x-icon', ogg: 'audio/ogg', mp3: 'audio/mpeg', wav: 'audio/wav', woff: 'font/woff',
-    woff2: 'font/woff2', glb: 'model/gltf-binary', swf: 'application/x-shockwave-flash',
+    ico: 'image/x-icon', ogg: 'audio/ogg', mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4',
+    mp4: 'video/mp4', woff: 'font/woff', woff2: 'font/woff2', glb: 'model/gltf-binary',
+    swf: 'application/x-shockwave-flash',
   };
   var mime = function (k) { return MIME[k.split('.').pop().toLowerCase()] || 'application/octet-stream'; };
 

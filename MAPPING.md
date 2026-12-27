@@ -30,6 +30,7 @@ The real identity of each is recorded here only.
 | `/m/m2/`        | `public/m/m2/`  | Stacktris  | Block Stacker   |
 | `/m/m3/`        | `public/m/m3/`  | ZType      | Type Drill      |
 | `/m/m4/`        | `public/m/m4/`  | Asteroids  | Vector Fields   |
+| `/m/m5/`        | `public/m/m5/`  | Rave34     | Snow Drift      |
 | (external)      | —               | rustyAC    | rustyAC (hosted at rustyac.com) |
 
 ## What was intentionally NOT renamed, and why

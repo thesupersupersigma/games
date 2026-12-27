@@ -1,0 +1,21 @@
+{
+  "name": "Rave34",
+  "short_name": "Rave34",
+  "description": "Зимнее ралли и спринт на BMW, вид из салона",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen"],
+  "orientation": "landscape",
+  "theme_color": "#020304",
+  "background_color": "#020304",
+  "related_applications": [{ "platform": "webapp", "url": "manifest.webmanifest" }],
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

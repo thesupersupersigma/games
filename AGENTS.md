@@ -258,6 +258,37 @@ Built by `npm run build`, linked from the landing page, released by
 - **Stacktris** – Fancade Emscripten/wasm build, with a Poki SDK patch loaded
   from `patch/poki-sdk.js`.
 - **freeasteroids** – user scratch/experiment; leave it alone unless asked.
+- **Rave34** (`public/m/m5/`, listed as "Snow Drift") – full-screen three.js
+  winter drift build from rave34.com. `index.html` (~1 MB, many inline scripts)
+  boots `assets/gpu-*.js` + `assets/game-*.js` (8 MB) via streaming fetch and
+  blob `<script>`s; `snd/*.bin` are sound blobs, `hint/*.mp4|jpg` are
+  menu/intro clips, `track.m4a` is the radio track. Online extras (`/api/*`:
+  ranks, support, stats, phone-as-wheel pairing, soundcloud/audius radio) just
+  404 without the author's backend; the game runs anyway.
+
+## Rave34 patches (`public/m/m5/`)
+
+The original refuses to run on any other host: `rave34.com` serves an
+`ai.txt` notice to non-browser user agents, and the code checks
+`location.hostname` in five places (the four JS assets throw `Error("minus34")`
+unless the host is `rave34.com`/`minus34.vercel.app`/localhost-with-port; the
+inline scripts and `$s()` in `game-*.js` show a "This is a copy" overlay).
+For the rip these are the only edits (`python tools/rave34_patch.py` applies
+them to a fresh copy of the raw files):
+
+- root-relative URLs (`/assets/`, `/snd/`, `/hint/`, `/track.m4a`, `/sw.js`,
+  `/apple-touch-icon.png`) made relative in `index.html`
+- `throw Error("minus34")` -> `void 0` at the top of all four `assets/*.js`
+- `$s=()=>{...host check...}` -> `$s=()=>!0` in `game-*.js` (start-of-drive
+  overlay check)
+- inline `m34Copy("rave34.com")` call dropped; phone-hint base `"/"` -> `""`;
+  `manifest.webmanifest` `start_url`/`scope`/`id` -> `"./"`
+- `sw.js` left untouched: under `/m/m5/` it is never registered because the
+  registration script looks for the `m34Keep` list at `/`
+
+Offline: works from `file://` via `tools/offline-shim.js`; the game spawns
+some Web Workers from `blob:` URLs (blocked from `file://` in Chrome/Edge), so
+sound/physics workers fall back to the main thread when opened from disk.
 
 ## Before committing
 
